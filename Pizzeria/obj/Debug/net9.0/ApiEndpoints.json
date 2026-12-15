@@ -1,0 +1,28 @@
+[
+  {
+    "ContainingType": "Pizzeria.Controllers.PizzasController",
+    "Method": "GetAll",
+    "RelativePath": "pizzas/allPizza",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pizzeria.Controllers.PizzasController",
+    "Method": "NewPizza",
+    "RelativePath": "pizzas/newPizza",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "newPizza",
+        "Type": "Pizzeria.Models.DTOs.NewPizzaDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
