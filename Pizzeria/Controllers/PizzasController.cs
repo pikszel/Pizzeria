@@ -9,9 +9,15 @@ namespace Pizzeria.Controllers
     {
         public PizzeriaContext _context = new PizzeriaContext();
 
-        [HttpPost("newPizza")]
         public object NewPizza(NewPizzaDTO newPizza)
         {
+            // Ellenőrizzük, hogy létezik-e a megadott kategória
+            var categoryExists = _context.Categories.Any(c => c.Id == newPizza.CategoryId);
+            if (!categoryExists)
+            {
+                return StatusCode(404, new { message = "A megadott kategória nem található." });
+            }
+
             var pizza = new Pizza()
             {
                 Name = newPizza.Name,
@@ -62,20 +68,25 @@ namespace Pizzeria.Controllers
         public object UpdatePizza([FromQuery] Guid id, UpdatePizzaDTO updatePizza)
         {
             var pizza = _context.Pizzas.FirstOrDefault(p => p.Id == id);
-            if (pizza != null)
+            if (pizza == null)
             {
-                pizza.Name = updatePizza.Name;
-                pizza.Price = updatePizza.Price;
-                pizza.SizeCm = updatePizza.SizeCm;
-                pizza.PrepMinutes = updatePizza.PrepMinutes;
-                pizza.CategoryId = updatePizza.CategoryId;
-                _context.SaveChanges();
-                return StatusCode(200, new { message = "Sikeres módosítás.", result = pizza });
+                return StatusCode(404, new { message = "Nincs ilyen pizza ID." });
             }
-            else
+
+            // Ellenőrizzük, hogy létezik-e az újként megadott kategória
+            var categoryExists = _context.Categories.Any(c => c.Id == updatePizza.CategoryId);
+            if (!categoryExists)
             {
-                return StatusCode(404, new { message = "Nincs ilyen ID." });
+                return StatusCode(404, new { message = "A megadott kategória nem található." });
             }
+
+            pizza.Name = updatePizza.Name;
+            pizza.Price = updatePizza.Price;
+            pizza.SizeCm = updatePizza.SizeCm;
+            pizza.PrepMinutes = updatePizza.PrepMinutes;
+            pizza.CategoryId = updatePizza.CategoryId;
+            _context.SaveChanges();
+            return StatusCode(200, new { message = "Sikeres módosítás.", result = pizza });
         }
 
         [HttpDelete("deletePizza")]
