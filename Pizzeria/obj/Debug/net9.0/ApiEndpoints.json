@@ -77,5 +77,51 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pizzeria.Controllers.QueriesController",
+    "Method": "GetAllCategoriesWithPizzas",
+    "RelativePath": "queries/allCategoriesWithPizzas",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pizzeria.Controllers.QueriesController",
+    "Method": "GetAllPizzasWithCategory",
+    "RelativePath": "queries/allPizzasWithCategory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pizzeria.Controllers.QueriesController",
+    "Method": "GetPizzaCountByCategory",
+    "RelativePath": "queries/pizzaCountByCategory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pizzeria.Controllers.QueriesController",
+    "Method": "GetPizzasOfCategory",
+    "RelativePath": "queries/pizzasOfCategory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "categoryId",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

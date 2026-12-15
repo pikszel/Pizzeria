@@ -9,6 +9,7 @@ namespace Pizzeria.Controllers
     {
         public PizzeriaContext _context = new PizzeriaContext();
 
+        [HttpPost("newPizza")]
         public object NewPizza(NewPizzaDTO newPizza)
         {
             // Ellenőrizzük, hogy létezik-e a megadott kategória
