@@ -11,6 +11,22 @@
   },
   {
     "ContainingType": "Pizzeria.Controllers.PizzasController",
+    "Method": "GetById",
+    "RelativePath": "pizzas/byId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Guid",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pizzeria.Controllers.PizzasController",
     "Method": "NewPizza",
     "RelativePath": "pizzas/newPizza",
     "HttpMethod": "POST",

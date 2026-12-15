@@ -43,5 +43,19 @@ namespace Pizzeria.Controllers
                 return StatusCode(400, new { message = "Hiba a lekérdezésben." });
             }
         }
+
+        [HttpGet("byId")]
+        public object GetById([FromQuery] Guid id)
+        {
+            var pizzas = _context.Pizzas.FirstOrDefault(p => p.Id == id);
+            if (pizzas != null)
+            {
+                return StatusCode(200, new { message = "Sikeres lekérdezés.", result = pizzas });
+            }
+            else
+            {
+                return StatusCode(404, new { message = "Nincs ilyen ID." });
+            }
+        }
     }
 }
